@@ -4,7 +4,7 @@ Use GitHub Copilot Chat to explore Aspose.Words for Java with answers and Java e
 
 This repository provides the **Aspose.Words for Java MCP** custom agent and VS Code client configuration. Deploy the MCP server separately, then connect this client to its HTTP endpoint.
 
-[Browse 99 example answers](showcase/runs/published-01/showcase.md) · [Run metrics](showcase/runs/published-01/metrics.md) · [Setup and troubleshooting](docs/setup.md)
+[Browse 92 example answers](showcase/runs/published-01/showcase.md) · [Run metrics](showcase/runs/published-01/metrics.md) · [Setup and troubleshooting](docs/setup.md)
 
 ## Project family
 

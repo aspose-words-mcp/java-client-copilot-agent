@@ -23,7 +23,7 @@ python3 showcase/scripts/run_copilot.py --run preview --all --dry-run
 # Generate one question (the default limit)
 python3 showcase/scripts/run_copilot.py --run sample-01
 
-# Generate all 99 questions, compile Java and allow up to two repairs per answer
+# Generate all 92 questions, compile Java and allow up to two repairs per answer
 python3 showcase/scripts/run_copilot.py --run full-01 --all --verify-code
 
 # Select a group or one question
@@ -34,7 +34,7 @@ python3 showcase/scripts/run_copilot.py --run pdf-02 --query-id word-to-pdf-01
 python3 showcase/scripts/run_copilot.py --run replay-01 --query-id word-to-pdf-01 --verify-code --answer-file /path/to/answer.md
 ```
 
-`--input` defaults to `showcase/inputs/questions.json`: the 99 questions of the Aspose.Words for .NET client showcase with the same `query_id` and `group` values, with C#-specific wording changed to Java. The JSON retains the `cases` array and each question's `query_id`, `group`, and `question` fields. Group/ID filters apply before `--limit` (default 1); `--all` removes the limit. Model selection defaults to `--model auto`; reports show resolved identities, or `unknown` when absent.
+`--input` defaults to `showcase/inputs/questions.json`: 92 of the 99 questions of the Aspose.Words for .NET client showcase, with the same `query_id` and `group` values and C#-specific wording changed to Java. The seven "PDF to other formats" questions are left out because Aspose.Words for Java cannot load PDF documents. The JSON retains the `cases` array and each question's `query_id`, `group`, and `question` fields. Group/ID filters apply before `--limit` (default 1); `--all` removes the limit. Model selection defaults to `--model auto`; reports show resolved identities, or `unknown` when absent.
 
 `--timeout` defaults to 300 seconds per model invocation; `--build-timeout` to 120 seconds per block. `--repair-attempts` accepts 0–5 (default 2). Package and language level can be selected with `--aspose-version` and `--java-release` (`17`, `21`, or `25`). These settings control the controller's compiler; the repository's authoring guidance describes its default Java 17 setup.
 
@@ -57,6 +57,22 @@ Generation completion is separate from compilation success. No-code and unchecke
 Each `java` block is compiled on its own as `<PublicClassName>.java`. A block that compiles but declares no `public static void main(String[] args)` is recorded as failed with the diagnostic `missing-main`, because the rules require runnable programs. Compiler diagnostics are recorded by their javac keys (for example `compiler.err.cant.resolve.location`) and passed to the repair request.
 
 The runner snapshots this repository's evidence and code-quality guidance into a temporary workspace, with a controller-specific instruction that compilation/repair is handled outside the model session. The model is denied file writing; generated Java is compiled but never executed. Repairs preserve original citation URLs and accept new URLs only from successful words-java repair evidence. Runtime behavior is recorded as `Not checked` in the metrics table. If repair fails, the original answer remains in the showcase and the metrics report records the failure.
+
+## Runtime smoke run
+
+Compilation shows that an answer builds, not that it runs. After a run, smoke-run every Java block against the real jar:
+
+```sh
+python3 showcase/scripts/check_runtime.py            # add --only <query_id> to run selected answers
+```
+
+Without a license, Aspose.Words draws an evaluation watermark that needs its optional FreeHEP EMF library when rendering to PDF or images. Fetch it once with Maven; the check adds the jars in `showcase/runs/runtime-lib/` to the class path:
+
+```sh
+mvn -B -q -f showcase/scripts/runtime-deps.xml dependency:copy-dependencies "-DoutputDirectory=../runs/runtime-lib"
+```
+
+It makes sample inputs with Aspose.Words (DOCX, DOC, RTF, ODT, HTML, TXT, MD, PDF, PNG, JPG, a mail-merge template, JSON/XML/CSV) and a test certificate with `keytool`, provides every input file name the code mentions, takes command-line arguments from each program's `Usage:` message, and sets `PFX_PASSWORD` for signing examples. A block passes when it exits cleanly and every file it writes is valid (documents open in Aspose.Words; images and XLSX have the right signature). It does not judge whether the output content answers the question. AI answers (external API key and network), LINQ Reporting answers (checked below) and code that starts processes or opens network connections are listed but not run. The report is written next to the showcase as `runtime-check.md`; working files stay in `showcase/runs/runtime-check/` (ignored by Git).
 
 ## LINQ Reporting runtime check
 

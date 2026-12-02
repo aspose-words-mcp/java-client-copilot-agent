@@ -6,15 +6,15 @@
 
 | Metric | Count |
 | --- | ---: |
-| Selected questions | 99 |
-| Attempted questions | 99 |
-| Completed answers | 99 |
+| Selected questions | 92 |
+| Attempted questions | 92 |
+| Completed answers | 92 |
 | Failed/incomplete generations | 0 |
 | Remaining questions | 0 |
-| Generated answers completed without repair | 83 |
-| Compilation passed on first attempt | 74 |
-| Compilation passed after repair | 16 |
-| Repair requests | 16 |
+| Generated answers completed without repair | 78 |
+| Compilation passed on first attempt | 69 |
+| Compilation passed after repair | 14 |
+| Repair requests | 14 |
 | Generation retries | 1 |
 | Saved-answer replays | 0 |
 | Distinct known models | 2 |
@@ -22,13 +22,13 @@
 Question outcomes, model counts, and repair counts describe the latest attempt per question; duration includes all saved sessions.
 
 Run interrupted: no.
-Total duration: 4786.20 seconds. Average per attempted question: 48.35 seconds.
+Total duration: 4254.36 seconds. Average per attempted question: 46.24 seconds.
 
 ## Compilation
 
 | Status | Questions |
 | --- | ---: |
-| passed | 90 |
+| passed | 83 |
 | failed | 0 |
 | no_code | 9 |
 | not_run | 0 |
@@ -44,8 +44,8 @@ Counts are distinct questions per model and role; one question can use multiple 
 
 | Model | Generation questions | Repair questions |
 | --- | ---: | ---: |
-| gpt-6-luna | 70 | 15 |
-| mai-code-2-flash | 29 | 1 |
+| gpt-6-luna | 65 | 14 |
+| mai-code-2-flash | 27 | 0 |
 
 ## Exceptions
 

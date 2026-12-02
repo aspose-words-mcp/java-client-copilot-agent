@@ -1,5 +1,5 @@
 {
-  "description": "99 unique questions from the Aspose.Words for .NET client showcase, with C#-specific wording changed to Java; same query IDs and groups. No answers or acceptance decisions included.",
+  "description": "92 unique questions from the Aspose.Words for .NET client showcase, with C#-specific wording changed to Java; same query IDs and groups. The 7 \"PDF to other formats\" questions are not included: Aspose.Words for Java cannot load PDF documents. No answers or acceptance decisions included.",
   "cases": [
     {
       "query_id": "word-to-pdf-01",
@@ -130,41 +130,6 @@
       "query_id": "word-to-image-06",
       "group": "word-to-image",
       "question": "Can Aspose.Words convert DOCX to JPG or PNG?"
-    },
-    {
-      "query_id": "pdf-to-other-01",
-      "group": "pdf-to-other",
-      "question": "How to convert PDF to other document formats?"
-    },
-    {
-      "query_id": "pdf-to-other-02",
-      "group": "pdf-to-other",
-      "question": "How to convert PDF to DOCX in Java?"
-    },
-    {
-      "query_id": "pdf-to-other-03",
-      "group": "pdf-to-other",
-      "question": "How to convert a PDF document to Word in Java?"
-    },
-    {
-      "query_id": "pdf-to-other-04",
-      "group": "pdf-to-other",
-      "question": "How do I convert PDF to DOC or DOCX using Aspose.Words?"
-    },
-    {
-      "query_id": "pdf-to-other-05",
-      "group": "pdf-to-other",
-      "question": "How to convert PDF to HTML or an image in Java?"
-    },
-    {
-      "query_id": "pdf-to-other-06",
-      "group": "pdf-to-other",
-      "question": "Can Aspose.Words convert PDF to other formats?"
-    },
-    {
-      "query_id": "pdf-to-other-07",
-      "group": "pdf-to-other",
-      "question": "How to load a PDF document with PdfLoadOptions?"
     },
     {
       "query_id": "linq-reporting-01",
